@@ -175,6 +175,7 @@ sprite_frames = SubResource("SpriteFrames_mljfx")
 autoplay = "default"
 
 [node name="OutroAnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 6
 position = Vector2(578, 325)
 sprite_frames = SubResource("SpriteFrames_r62pu")
 autoplay = "default"

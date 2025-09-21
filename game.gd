@@ -152,22 +152,20 @@ func _on_coin_collected():
 	if coins_collected >= WIN_AMOUNT:
 		_win_game()
 
-
 func _win_game():
 	game_running = false
 	bgm.stop()
 	score_label.hide()
 	$GameOver.hide()
-
-	# ✅ Ensure the tree is not paused so the outro anim can run
 	get_tree().paused = false  
+
+	# Place outro where camera is so player can see it
+	outro_anim.position = $Camera2D.position  
 
 	outro_anim.show()
 	outro_anim.play()
 
-	# Wait for outro duration before quitting or resetting
 	await get_tree().create_timer(OUTRO_DURATION).timeout
 
 	outro_anim.hide()
-
 	get_tree().quit()
