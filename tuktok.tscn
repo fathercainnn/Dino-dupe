@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5bheikmdrgik"]
+
+[ext_resource type="Texture2D" uid="uid://defjbk5r778qe" path="res://images/tuktok.png" id="1_f3c0g"]
+
+[node name="Area2D" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(460, 236)
+scale = Vector2(6.26562, 6.29688)
+texture = ExtResource("1_f3c0g")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+visible = false
+position = Vector2(510, 301)
+scale = Vector2(5, 5)
+polygon = PackedVector2Array(11.8, -9.2, -3, -10.6, -11.6, -10.4, -16.4, -7.2, -19.6, -4.8, -22, 2.2, -24.2, 5.4, -23.6, 20.2, -23.8, 25, -23, 27.1, -22.8, 27.2, -14, 27.2, -12.2, 22.4, -9.6, 22, 10, 22.4, 12.4, 26.6, 21, 26.8, 28.8, 20.2, 29.2, 12.4, 26.6, 5.2, 25.6, -1.2, 19.8, -6.8)

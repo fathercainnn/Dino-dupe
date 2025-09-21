@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://dwpg2p70sxjql"]
+
+[ext_resource type="Texture2D" uid="uid://c8k0mkmmm3wkl" path="res://images/wifi.png" id="1_coldi"]
+[ext_resource type="Script" uid="uid://cxuup3nrku06g" path="res://wifi.gd" id="1_kbb4c"]
+[ext_resource type="AudioStream" uid="uid://wwx4up8g1x08" path="res://sound/wifi-sound.mp3" id="3_q0rx0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbb4c"]
+size = Vector2(68, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0rx0"]
+atlas = ExtResource("1_coldi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crfpg"]
+atlas = ExtResource("1_coldi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6f05"]
+atlas = ExtResource("1_coldi")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crguk"]
+atlas = ExtResource("1_coldi")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5vpg"]
+atlas = ExtResource("1_coldi")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iafnb"]
+atlas = ExtResource("1_coldi")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qwa5t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0rx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crfpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6f05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crguk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5vpg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iafnb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Area2D" type="Area2D"]
+z_index = 1
+script = ExtResource("1_kbb4c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(49, 42)
+shape = SubResource("RectangleShape2D_kbb4c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(60, 57)
+scale = Vector2(4.75, 4.5625)
+sprite_frames = SubResource("SpriteFrames_qwa5t")
+autoplay = "default"
+frame_progress = 0.0175266
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_q0rx0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

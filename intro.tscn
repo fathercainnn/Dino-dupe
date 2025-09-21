@@ -1,0 +1,109 @@
+[gd_scene load_steps=25 format=3 uid="uid://db857slvmnb16"]
+
+[ext_resource type="Script" uid="uid://bwbc5t24bmb6a" path="res://node.gd" id="1_m4rpt"]
+[ext_resource type="Texture2D" uid="uid://b54qncgrcohto" path="res://google dino game/1.png" id="2_mfxy6"]
+[ext_resource type="Texture2D" uid="uid://dupufiwp8btwb" path="res://google dino game/2.png" id="3_nt247"]
+[ext_resource type="Texture2D" uid="uid://cmk4tpth753tb" path="res://google dino game/3.png" id="4_7dpha"]
+[ext_resource type="Texture2D" uid="uid://crnajllpm5fyg" path="res://google dino game/4.png" id="5_ufrnv"]
+[ext_resource type="Texture2D" uid="uid://dtyn4w6vw4a08" path="res://google dino game/5.png" id="6_dt502"]
+[ext_resource type="Texture2D" uid="uid://83nhoajtkw0k" path="res://google dino game/6.png" id="7_1b3q5"]
+[ext_resource type="Texture2D" uid="uid://brt5heja2mswf" path="res://google dino game/7.png" id="8_vls05"]
+[ext_resource type="Texture2D" uid="uid://bxjmmgy3237fq" path="res://google dino game/8.png" id="9_e84uo"]
+[ext_resource type="Texture2D" uid="uid://bouxbpvjem4a4" path="res://google dino game/9.png" id="10_lm474"]
+[ext_resource type="Texture2D" uid="uid://ulu5ijijilqh" path="res://google dino game/10.png" id="11_7xutd"]
+[ext_resource type="Texture2D" uid="uid://dyvpj7bas30w8" path="res://google dino game/11.png" id="12_50cai"]
+[ext_resource type="Texture2D" uid="uid://c6f0bi788ebxh" path="res://google dino game/12.png" id="13_gd62r"]
+[ext_resource type="Texture2D" uid="uid://bwls785uqn6qb" path="res://google dino game/13.png" id="14_nnxiy"]
+[ext_resource type="Texture2D" uid="uid://c7t2hwb6oacks" path="res://google dino game/14.png" id="15_rs8qg"]
+[ext_resource type="Texture2D" uid="uid://d055niwnfa50h" path="res://google dino game/15.png" id="16_h377d"]
+[ext_resource type="Texture2D" uid="uid://c8rjci5mn56cu" path="res://google dino game/16.png" id="17_cncsp"]
+[ext_resource type="Texture2D" uid="uid://dmjqug33y7h4e" path="res://google dino game/17.png" id="18_smpmm"]
+[ext_resource type="Texture2D" uid="uid://c8th5g0tyftwl" path="res://google dino game/18.png" id="19_kp8gw"]
+[ext_resource type="Texture2D" uid="uid://c3h0tc6es0q6y" path="res://google dino game/19.png" id="20_yreti"]
+[ext_resource type="Texture2D" uid="uid://cdjxa2ow8pwa6" path="res://google dino game/20.png" id="21_puwy7"]
+[ext_resource type="Texture2D" uid="uid://cmj00ipiimg88" path="res://google dino game/21.png" id="22_bkc3p"]
+[ext_resource type="Texture2D" uid="uid://dslfb28l01nxb" path="res://google dino game/22.png" id="23_0mn6s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gv8oo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mfxy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nt247")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7dpha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ufrnv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dt502")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1b3q5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vls05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_e84uo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lm474")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_7xutd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_50cai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_gd62r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_nnxiy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rs8qg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_h377d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_cncsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_smpmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_kp8gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_yreti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_puwy7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_bkc3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0mn6s")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="Intro" type="Node"]
+script = ExtResource("1_m4rpt")
+
+[node name="IntroAnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(577, 323)
+sprite_frames = SubResource("SpriteFrames_gv8oo")
+autoplay = "default"
+frame = 3
+frame_progress = 0.487492

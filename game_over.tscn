@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dh0t7c7km1eog"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 462.0
+offset_top = 292.0
+offset_right = 680.0
+offset_bottom = 383.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+text = "Restart"
