@@ -11,13 +11,15 @@ var obstacle_types: Array = [tuktok_scene, rocks_scene, trash_scene]
 var obstacles: Array = []
 @onready var score_label: Label = $UI/ScoreLabel
 @onready var bgm = $BGM
+@onready var intro_music = $IntroMusic
+@onready var outro_music = $OutroMusic
 
 
 @onready var intro_anim: AnimatedSprite2D = $IntroAnimatedSprite2D
 @onready var outro_anim: AnimatedSprite2D = $OutroAnimatedSprite2D
 
-const INTRO_DURATION: float = 3.0
-const OUTRO_DURATION: float = 30
+const INTRO_DURATION: float = 25.0
+const OUTRO_DURATION: float = 30.0
 
 
 const DINO_START_POS = Vector2(0, 0)
@@ -25,12 +27,12 @@ const CAM_START_POS = Vector2(576, 324)
 var score: int
 var speed: float
 const START_SPEED: float = 10.0
-const MAX_SPEED: int = 25
+const MAX_SPEED: int = 20
 var screen_size: Vector2
 var ground_height: int 
 var coins: Array = []
 var coins_collected: int = 0
-const WIN_AMOUNT: int = 1
+const WIN_AMOUNT: int = 10
 
 func _ready(): 
 	screen_size = get_window().size
@@ -47,7 +49,7 @@ func play_intro():
 	score_label.hide()
 	outro_anim.hide()
 	$GameOver.hide()
-
+	intro_music.play()
 
 	await get_tree().create_timer(INTRO_DURATION).timeout
 
@@ -55,20 +57,28 @@ func play_intro():
 	new_game()
 
 func new_game():
+	# Clear old obstacles from scene
+	for obs in obstacles:
+		if obs: 
+			obs.queue_free()
+	obstacles.clear()
+
 	score = 0
 	speed = START_SPEED
 	game_running = true 
 	coins_collected = 0 
 	score_label.show()
-	score_label.text  = "WiFi:"  +"0/10"
+	score_label.text  = "WiFi: 0/10"
 	get_tree().paused = false
 	$dino.position = DINO_START_POS
 	$dino.velocity = Vector2.ZERO
 	$Camera2D.position = CAM_START_POS
 	$ground.position = Vector2.ZERO
-	obstacles.clear()
+	last_obs = null  # reset so generator starts fresh
 	$GameOver.hide()
+	intro_music.stop()
 	bgm.play()
+
 
 func _process(_delta):
 	if not game_running:
@@ -131,7 +141,7 @@ func generate_coin():
 
 	var coin_x: float = $dino.position.x + screen_size.x/2
 
-	var min_y = $dino.position.y - 60
+	var min_y = $dino.position.y - 30
 	var max_y = $dino.position.y - 20
 	var coin_y: float = randf_range(min_y, max_y)
 
@@ -155,11 +165,11 @@ func _on_coin_collected():
 func _win_game():
 	game_running = false
 	bgm.stop()
+	outro_music.play()
 	score_label.hide()
 	$GameOver.hide()
 	get_tree().paused = false  
 
-	# Place outro where camera is so player can see it
 	outro_anim.position = $Camera2D.position  
 
 	outro_anim.show()
